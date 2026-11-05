@@ -17,42 +17,102 @@ mouse_events = ["click", "scroll"]
 title_format = "Yazi: {cwd}"
 
 # ─────────────────────────────────────────────────────────────
-# Openers — extra programs offered in the Shift-O "open with" menu.
-# Yazi keeps its own built-in defaults (edit/open/play/extract/reveal)
-# for the plain `o` key; these just get appended as extra choices.
+# Openers — one per installed program, with the arguments that
+# program expects (taken from its .desktop Exec line). These show
+# up in the Ctrl-O / Shift-O "open with" dropdown.
+#   %s  = all selected files     %s1 = first file only
+#   orphan = keep running after yazi quits (GUI apps)
+#   block  = take over the terminal (TUI apps)
+# Yazi's built-ins (edit/open/play/extract/reveal) still exist and
+# stay first in every rule below, so plain `o` / Enter is unchanged.
 # ─────────────────────────────────────────────────────────────
 [opener]
+# editors
+nvim  = [{ run = 'nvim %s', desc = "Neovim", block = true, for = "unix" }]
+vim   = [{ run = 'vim %s', desc = "Vim", block = true, for = "unix" }]
+idea  = [{ run = '~/.local/share/JetBrains/Toolbox/apps/intellij-idea-ultimate/bin/idea %s', desc = "IntelliJ IDEA", orphan = true, for = "linux" }]
+
+# images
+feh   = [{ run = 'feh --start-at %s1', desc = "Feh", orphan = true, for = "linux" }]
 krita = [{ run = 'krita %s', desc = "Krita", orphan = true, for = "linux" }]
-feh = [{ run = 'feh %s', desc = "Feh", orphan = true, for = "linux" }]
-mpv = [{ run = 'mpv %s', desc = "MPV", orphan = true, for = "linux" }]
-helium = [{ run = 'helium-browser %s', desc = "Helium", orphan = true, for = "linux" }]
-ark = [{ run = 'ark %s', desc = "Ark", orphan = true, for = "linux" }]
+
+# media
+mpv   = [{ run = 'mpv --player-operation-mode=pseudo-gui -- %s', desc = "MPV", orphan = true, for = "linux" }]
+
+# browsers / documents
+helium   = [{ run = 'helium-browser %s', desc = "Helium", orphan = true, for = "linux" }]
+firefox  = [{ run = 'firefox %s', desc = "Firefox", orphan = true, for = "linux" }]
+pdfcraft = [{ run = 'pdfcraft %s', desc = "PDFCraft", orphan = true, for = "linux" }]
+
+# archives
+ark         = [{ run = 'ark %s', desc = "Ark", orphan = true, for = "linux" }]
+ark-extract = [{ run = 'ark --batch --autosubfolder --autodestination %s', desc = "Ark: extract here", orphan = true, for = "linux" }]
+7z-extract  = [{ run = '7z x %s', desc = "7z: extract to cwd", block = true, for = "unix" }]
+
+# 3D / CAD / printing
+blender = [{ run = 'blender %s1', desc = "Blender", orphan = true, for = "linux" }]
+freecad = [{ run = 'freecad %s', desc = "FreeCAD", orphan = true, for = "linux" }]
+orca    = [{ run = '/opt/orca-slicer/AppRun %s', desc = "OrcaSlicer", orphan = true, for = "linux" }]
+
+# misc
+deluge  = [{ run = 'deluge-gtk %s', desc = "Deluge", orphan = true, for = "linux" }]
+wine    = [{ run = 'wine start /unix %s1', desc = "Wine", orphan = true, for = "linux" }]
+proton  = [{ run = 'proton-run %s1', desc = "Proton", orphan = true, for = "linux" }]
+dolphin = [{ run = 'dolphin --select %s1', desc = "Show in Dolphin", orphan = true, for = "linux" }]
 
 # ─────────────────────────────────────────────────────────────
-# Rules — first match wins, so these must PREPEND the defaults
-# to be seen at all. Each `use` list repeats yazi's own default
-# for that mime first (so `o` behaves exactly as before), then
-# adds the extra program(s) so they show up under Shift-O.
+# Rules — first match wins, so these PREPEND the defaults.
+# Order matters: specific mimes (html, krita) before broad globs.
 # ─────────────────────────────────────────────────────────────
 [open]
 prepend_rules = [
-  # Text & scripts (yazi already matches most scripts as text/x-*)
-  { mime = "application/{json,ndjson,javascript,wine-extension-ini}", use = ["edit", "reveal"] },
+  # Folders
+  { url = "*/", use = ["dolphin", "idea", "nvim"] },
+
+  # HTML (before text/*)
+  { mime = "{text/html,application/xhtml+xml}", use = ["edit", "helium", "firefox", "idea", "dolphin"] },
+
+  # Text, code, config
+  { mime = "text/*", use = ["edit", "nvim", "vim", "idea", "helium", "firefox", "dolphin"] },
+  { mime = "application/{json,ndjson,javascript,x-shellscript,toml,yaml,xml,x-wine-extension-ini,x-bat,x-ipynb+json}", use = [
+    "edit", "nvim", "vim", "idea", "helium", "firefox", "dolphin",
+  ] },
+
+  # Krita documents (before image/*)
+  { mime = "{application/x-krita,image/openraster}", use = ["krita", "dolphin"] },
 
   # Images
-  { mime = "image/*", use = ["open", "krita", "feh", "reveal"] },
+  { mime = "image/*", use = ["open", "feh", "krita", "helium", "firefox", "dolphin"] },
 
   # Video / audio
-  { mime = "{audio,video}/*", use = ["play", "mpv", "reveal"] },
+  { mime = "{audio,video}/*", use = ["play", "mpv", "helium", "firefox", "dolphin"] },
 
-  # Browser stuff — pdf and html
-  { mime = "application/pdf", use = ["open", "helium", "reveal"] },
-  { mime = "text/html", use = ["edit", "helium", "reveal"] },
+  # PDF
+  { mime = "application/pdf", use = ["open", "pdfcraft", "helium", "firefox", "krita", "dolphin"] },
 
   # Archives
-  { mime = "application/{zip,rar,7z*,tar,gzip,xz,zstd,bzip*,lzma,compress,archive,cpio,arj,xar,ms-cab*}", use = [
-    "extract",
-    "ark",
-    "reveal",
+  { mime = "application/{zip,rar,vnd.rar,7z*,x-7z*,tar,x-tar,gzip,x-gzip,xz,x-xz,zstd,x-zstd,bzip*,x-bzip*,lzma,x-lzma,compress,x-compress*,archive,cpio,x-cpio,arj,x-arj,xar,ms-cab*,vnd.ms-cab*,x-rpm,vnd.debian.binary-package,x-iso9660-image}", use = [
+    "extract", "ark", "ark-extract", "7z-extract", "dolphin",
   ] },
+
+  # 3D models / CAD / slicer
+  { mime = "model/*", use = ["blender", "freecad", "orca", "dolphin"] },
+  { mime = "application/{x-blender,vnd.ms-3mfdocument,prs.wavefront-obj,x-amf,iges,x-extension-fcstd,sla,vnd.ms-pki.stl}", use = [
+    "blender", "freecad", "orca", "dolphin",
+  ] },
+  { url = "*.{blend,blend1}", use = ["blender", "dolphin"] },
+  { url = "*.{stl,3mf,obj,amf,step,stp,iges,igs,fcstd}", use = ["orca", "freecad", "blender", "dolphin"] },
+
+  # Windows executables
+  { mime = "application/{x-ms-dos-executable,x-msdownload,x-msi,x-msdos-program,vnd.microsoft.portable-executable,x-dosexec}", use = [
+    "wine", "proton", "dolphin",
+  ] },
+  { url = "*.{exe,msi,bat}", use = ["wine", "proton", "dolphin"] },
+
+  # Torrents
+  { mime = "application/x-bittorrent", use = ["deluge", "dolphin"] },
+  { url = "*.torrent", use = ["deluge", "dolphin"] },
+
+  # Everything else
+  { url = "*", use = ["open", "edit", "nvim", "helium", "dolphin"] },
 ]

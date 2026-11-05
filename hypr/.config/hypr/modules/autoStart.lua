@@ -12,13 +12,10 @@ hl.on("hyprland.start", function()
   hl.exec_cmd(settings.bar)
   -- gtk theme
   hl.exec_cmd("xsettingsd &")
-  -- equalizer
-  hl.exec_cmd("easyeffects --gapplication-service -l My")
   -- background
   hl.exec_cmd("awww-daemon & sleep 1 && ~/.config/hypr/scripts/awww_background.sh ~/Pictures/Background")
   -- authentication agent
   hl.exec_cmd("/usr/lib/hyprpolkitagent/hyprpolkitagent")
-
   -- remap for shifter to make that work
   hl.exec_cmd("python3 ~/Documents/shifter_uinput.py")
   -- clipboard deamon

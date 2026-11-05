@@ -6,131 +6,166 @@
  * Rofi Theme File
  * Rofi Version: 1.7.3
  *
- * Restyled to match the Quickshell bar: Catppuccin Mocha palette, square
- * corners, solid mantle-filled boxes with a single accent-colored border
- * (same shape as bar/modules/AudioDevicesPopup.qml), JetBrainsMono Nerd Font.
+ * Restyled to match StickBar's dropdowns (docs/popups.md there): one mantle
+ * panel with a 2px accent border and square corners, a header (glyph, bold
+ * title, dim summary, filled pill on the right), then base cards with a 1px
+ * surface1 border, where a 2px accent border marks the current item.
+ *
+ * Sizes are StickBar's FONT tokens in pt (px * 0.75, at 96 dpi): xs 8px = 6pt,
+ * sm 10px = 7.5pt, md 11px = 8.25pt, label 14px = 10.5pt.
  **/
 
 /*****----- Configuration -----*****/
 configuration {
 	modi:                       "drun";
     show-icons:                 true;
-    display-drun:               "drun :";
+    display-drun:               "Launcher";
     display-run:                "";
     display-filebrowser:        "";
     display-window:             "";
-	drun-display-format:        "{name} [<span weight='light' size='small'><i>({generic})</i></span>]";
+	drun-display-format:        "{name} [<span weight='normal' size='small' foreground='#a6adc8'>{generic}</span>]";
 	window-format:              "{w} · {c} · {t}";
-	font:                       "JetBrainsMono Nerd Font 11";
+	font:                       "JetBrainsMono Nerd Font 10.5";
 }
 
 /*****----- Global Properties -----*****/
 * {
-    background:     #181825;
-    background-alt: #313244;
-    foreground:     #cdd6f4;
-    selected:       #b4befe;
-    active:         #a6e3a1;
-    urgent:         #f38ba8;
+    mantle:   #181825;
+    base:     #1e1e2e;
+    surface0: #313244;
+    surface1: #45475a;
+    overlay0: #6c7086;
+    subtext0: #a6adc8;
+    text:     #cdd6f4;
+    lavender: #b4befe;
+    green:    #a6e3a1;
+    red:      #f38ba8;
 
-    border-colour:               var(selected);
-    background-colour:           var(background);
-    foreground-colour:           var(foreground);
-    alternate-background:        var(background-alt);
-    normal-background:           var(background);
-    normal-foreground:           var(foreground);
-    urgent-background:           var(urgent);
-    urgent-foreground:           var(background);
-    active-background:           var(active);
-    active-foreground:           var(background);
-    selected-normal-background:  var(background-alt);
-    selected-normal-foreground:  var(selected);
-    selected-urgent-background:  var(active);
-    selected-urgent-foreground:  var(background);
-    selected-active-background:  var(urgent);
-    selected-active-foreground:  var(background);
-    alternate-normal-background: var(background);
-    alternate-normal-foreground: var(foreground);
-    alternate-urgent-background: var(urgent);
-    alternate-urgent-foreground: var(background);
-    alternate-active-background: var(active);
-    alternate-active-foreground: var(background);
+    background-color: transparent;
+    text-color:       @text;
 }
 
 /*****----- Main Window -----*****/
+/* Fullscreen and see-through, purely so a click anywhere outside the panel
+   still reaches rofi and dismisses it, like the bar's click-catcher surfaces.
+   Unlike the bar's popups a launcher has no trigger to hang off, so it stays
+   centered horizontally. */
 window {
-    /* properties for window widget */
     transparency:                "real";
     location:                    center;
     anchor:                      center;
     fullscreen:                  true;
-    x-offset:                    0px;
-    y-offset:                    0px;
-
-    /* properties for all widgets */
-    enabled:                     true;
     margin:                      0px;
     padding:                     0px;
     border:                      0px;
     border-radius:               0px;
-    border-color:                @border-colour;
     cursor:                      "default";
-    background-color:            rgba(0, 0, 0, 0.3);
+    background-color:            transparent;
 }
 
 /*****----- Main Box -----*****/
+/* The padding only positions the panel: 480px wide, a fifth of the way down. */
 mainbox {
-    enabled:                     true;
-    spacing:                     12px;
-    margin:                      0px;
-    padding:                     25% 35%;
-    border:                      0px solid;
+    spacing:                     0px;
+    padding:                     20% calc( 50% - 240px ) 0px calc( 50% - 240px );
+    children:                    [ "box-panel" ];
+}
+
+/* expand: false lets the panel shrink with the results, from the top down, as
+   the bar's device and media popups do when their rows change. */
+box-panel {
+    expand:                      false;
+    orientation:                 vertical;
+    spacing:                     10px;
+    padding:                     12px;
+    border:                      2px solid;
     border-radius:               0px;
-    border-color:                @border-colour;
-    background-color:            transparent;
-    children:                    [ "inputbar", "listview" ];
+    border-color:                @lavender;
+    background-color:            @mantle;
+    children:                    [ "box-header", "inputbar", "message", "listview" ];
+}
+
+/*****----- Header -----*****/
+box-header {
+    expand:                      false;
+    orientation:                 horizontal;
+    spacing:                     0px;
+    children:                    [ "textbox-glyph", "prompt", "textbox-sep", "num-rows", "textbox-rows", "num-filtered-rows" ];
+}
+textbox-glyph {
+    expand:                      false;
+    str:                         "󰀻";
+    padding:                     0px 8px 0px 0px;
+    text-color:                  @lavender;
+    vertical-align:              0.5;
+}
+prompt {
+    expand:                      false;
+    font:                        "JetBrainsMono Nerd Font Bold 8.25";
+    text-color:                  @text;
+    vertical-align:              0.5;
+}
+textbox-sep {
+    expand:                      false;
+    str:                         "  ·  ";
+    font:                        "JetBrainsMono Nerd Font 7.5";
+    text-color:                  @subtext0;
+    vertical-align:              0.5;
+}
+num-rows {
+    expand:                      false;
+    font:                        "JetBrainsMono Nerd Font 7.5";
+    text-color:                  @subtext0;
+    vertical-align:              0.5;
+}
+/* expand: true is what pushes the pill to the right edge. */
+textbox-rows {
+    expand:                      true;
+    str:                         " entries";
+    font:                        "JetBrainsMono Nerd Font 7.5";
+    text-color:                  @subtext0;
+    vertical-align:              0.5;
+}
+/* The status pill: how many entries the current search leaves. */
+num-filtered-rows {
+    expand:                      false;
+    margin:                      2px 0px;
+    padding:                     0px 7px;
+    font:                        "JetBrainsMono Nerd Font Bold 6";
+    background-color:            @lavender;
+    text-color:                  @mantle;
+    vertical-align:              0.5;
 }
 
 /*****----- Inputbar -----*****/
 inputbar {
-    enabled:                     true;
-    spacing:                     10px;
-    margin:                      0px;
-    padding:                     10px 12px;
-    border:                      2px solid;
+    spacing:                     8px;
+    padding:                     6px 8px;
+    border:                      1px solid;
     border-radius:               0px;
-    border-color:                @border-colour;
-    background-color:            @alternate-background;
-    text-color:                  @foreground-colour;
-    children:                    [ "entry" ];
+    border-color:                @surface1;
+    background-color:            @base;
+    children:                    [ "textbox-search", "entry" ];
 }
-
-prompt {
-    enabled:                     true;
-    background-color:            transparent;
-    text-color:                  inherit;
-}
-textbox-prompt-colon {
-    enabled:                     true;
+/* An explicit width: rofi measures this glyph narrower than it draws, clipping it. */
+textbox-search {
     expand:                      false;
-    str:                         "::";
-    background-color:            transparent;
-    text-color:                  inherit;
+    width:                       16px;
+    str:                         "";
+    text-color:                  @overlay0;
+    vertical-align:              0.5;
 }
 entry {
-    enabled:                     true;
-    background-color:            transparent;
-    text-color:                  inherit;
     cursor:                      text;
-    placeholder:                 "Type here to search for apps";
-    placeholder-color:           inherit;
+    text-color:                  @text;
+    placeholder:                 "Search";
+    placeholder-color:           @overlay0;
     vertical-align:              0.5;
     horizontal-align:            0.0;
 }
 
 /*****----- Listview -----*****/
 listview {
-    enabled:                     true;
     columns:                     1;
     lines:                       10;
     cycle:                       true;
@@ -140,144 +175,104 @@ listview {
     reverse:                     false;
     fixed-height:                false;
     fixed-columns:               true;
-
-    spacing:                     4px;
-    margin:                      0px;
-    padding:                     12px;
-    border:                      2px solid;
-    border-radius:               0px;
-    border-color:                @border-colour;
-    background-color:            @background-colour;
-    text-color:                  @foreground-colour;
+    spacing:                     6px;
     cursor:                      "default";
 }
 scrollbar {
-    handle-width:                5px ;
-    handle-color:                @border-colour;
-    border-radius:               0px;
-    background-color:            @alternate-background;
+    handle-width:                5px;
+    handle-color:                @lavender;
+    background-color:            @base;
 }
 
 /*****----- Elements -----*****/
+/* Rofi has no separate hover state, so the selected row combines the bar's two
+   card states: hover's surface0 fill and the current item's 2px accent border.
+   The thicker border gives back 1px of padding so rows don't change size. */
 element {
-    enabled:                     true;
-    spacing:                     10px;
-    margin:                      0px;
-    padding:                     8px 10px;
-    border:                      0px solid;
+    spacing:                     8px;
+    padding:                     5px 8px;
+    border:                      1px solid;
     border-radius:               0px;
-    border-color:                @border-colour;
-    background-color:            transparent;
-    text-color:                  @foreground-colour;
+    border-color:                @surface1;
+    background-color:            @base;
+    text-color:                  @text;
     cursor:                      pointer;
 }
-element normal.normal {
-    background-color:            transparent;
-    text-color:                  var(normal-foreground);
+/* Spelled out rather than left to the base element block: rofi's built-in theme
+   styles each of these states itself, in cream and near-black. */
+element normal.normal, element alternate.normal {
+    background-color:            @base;
+    text-color:                  @text;
 }
-element normal.urgent {
-    background-color:            var(urgent-background);
-    text-color:                  var(urgent-foreground);
+element normal.active, element alternate.active {
+    background-color:            @base;
+    border-color:                @green;
+    text-color:                  @green;
 }
-element normal.active {
-    background-color:            var(active-background);
-    text-color:                  var(active-foreground);
+element normal.urgent, element alternate.urgent {
+    background-color:            @base;
+    border-color:                @red;
+    text-color:                  @red;
 }
 element selected.normal {
-    background-color:            var(selected-normal-background);
-    text-color:                  var(selected-normal-foreground);
-}
-element selected.urgent {
-    background-color:            var(selected-urgent-background);
-    text-color:                  var(selected-urgent-foreground);
+    padding:                     4px 7px;
+    border:                      2px solid;
+    border-color:                @lavender;
+    background-color:            @surface0;
+    text-color:                  @lavender;
 }
 element selected.active {
-    background-color:            var(selected-active-background);
-    text-color:                  var(selected-active-foreground);
+    padding:                     4px 7px;
+    border:                      2px solid;
+    border-color:                @green;
+    background-color:            @surface0;
+    text-color:                  @green;
 }
-element alternate.normal {
-    background-color:            transparent;
-    text-color:                  var(alternate-normal-foreground);
-}
-element alternate.urgent {
-    background-color:            var(alternate-urgent-background);
-    text-color:                  var(alternate-urgent-foreground);
-}
-element alternate.active {
-    background-color:            var(alternate-active-background);
-    text-color:                  var(alternate-active-foreground);
+element selected.urgent {
+    padding:                     4px 7px;
+    border:                      2px solid;
+    border-color:                @red;
+    background-color:            @surface0;
+    text-color:                  @red;
 }
 element-icon {
-    background-color:            transparent;
     text-color:                  inherit;
-    size:                        24px;
+    size:                        20px;
     cursor:                      inherit;
 }
 element-text {
-    background-color:            transparent;
+    font:                        "JetBrainsMono Nerd Font Bold 10.5";
     text-color:                  inherit;
-    highlight:                   inherit;
+    highlight:                   underline;
     cursor:                      inherit;
     vertical-align:              0.5;
     horizontal-align:            0.0;
-}
-
-/*****----- Mode Switcher -----*****/
-mode-switcher{
-    enabled:                     true;
-    spacing:                     10px;
-    margin:                      0px;
-    padding:                     0px;
-    border:                      0px solid;
-    border-radius:               0px;
-    border-color:                @border-colour;
-    background-color:            transparent;
-    text-color:                  @foreground-colour;
-}
-button {
-    padding:                     10px;
-    border:                      0px solid;
-    border-radius:               0px;
-    border-color:                @border-colour;
-    background-color:            @alternate-background;
-    text-color:                  inherit;
-    cursor:                      pointer;
-}
-button selected {
-    background-color:            var(selected-normal-background);
-    text-color:                  var(selected-normal-foreground);
 }
 
 /*****----- Message -----*****/
 message {
-    enabled:                     true;
-    margin:                      0px;
     padding:                     0px;
     border:                      0px solid;
-    border-radius:               0px;
-    border-color:                @border-colour;
-    background-color:            transparent;
-    text-color:                  @foreground-colour;
 }
 textbox {
-    padding:                     16px;
-    border:                      0px solid;
+    padding:                     6px 8px;
+    border:                      1px solid;
     border-radius:               0px;
-    border-color:                @border-colour;
-    background-color:            @alternate-background;
-    text-color:                  @foreground-colour;
+    border-color:                @surface1;
+    background-color:            @base;
+    text-color:                  @text;
     vertical-align:              0.5;
     horizontal-align:            0.0;
     highlight:                   none;
-    placeholder-color:           @foreground-colour;
+    placeholder-color:           @overlay0;
     blink:                       true;
     markup:                      true;
 }
 error-message {
-    padding:                     0px;
-    border:                      0px solid;
+    padding:                     12px;
+    border:                      2px solid;
     border-radius:               0px;
-    border-color:                @border-colour;
-    background-color:            @background-colour;
-    text-color:                  @foreground-colour;
+    border-color:                @red;
+    background-color:            @mantle;
+    text-color:                  @text;
 }

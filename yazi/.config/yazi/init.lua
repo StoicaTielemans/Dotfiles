@@ -20,7 +20,7 @@ require("relative-motions"):setup({ show_numbers = "relative", show_motion = tru
 require("recycle-bin"):setup()
 -- git inline
 require("git"):setup()
--- plugin bookmarks (m = save, ' = jump, b d = delete, b D = delete all)
+-- plugin bookmarks (b m = save, ' = jump, b x = delete, b X = delete all)
 require("bookmarks"):setup({ persist = "all", notify = { enable = true } })
 
 -- zoxide: record every directory visited inside yazi, not just the one

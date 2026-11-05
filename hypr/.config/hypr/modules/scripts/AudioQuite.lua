@@ -1,0 +1,21 @@
+-- -- Lower hardware volume by 20 dB on all cards (sets itself up on first login)
+-- -- local cut = "-20dB"
+-- local cards = { -- card id = volume control
+--   CODEC = "PCM", -- USB Audio CODEC
+-- }
+--
+-- local script = [=[
+-- f="$HOME/.config/wireplumber/wireplumber.conf.d/51-soft-mixer.conf"
+-- if [ ! -f "$f" ]; then
+--   mkdir -p "$(dirname "$f")"
+--   echo 'monitor.alsa.rules = [ { matches = [ { device.name = "~alsa_card.*" } ] actions = { update-props = { api.alsa.soft-mixer = true } } } ]' > "$f"
+--   systemctl --user restart wireplumber
+-- fi
+-- sleep 3
+-- ]=]
+--
+-- for card, control in pairs(cards) do
+--   script = script .. string.format("amixer -c %s sset %s -- %s\n", card, control, cut)
+-- end
+--
+-- hl.exec_cmd("{ " .. script .. "} > /tmp/volume-cut.log 2>&1 &")

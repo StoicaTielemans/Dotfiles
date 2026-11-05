@@ -15,5 +15,11 @@ hl.env("HYPRCURSOR_SIZE", "24")
 hl.env("GTK_USE_PORTAL", "1")
 hl.env("GTK_THEME", "catppuccin-mocha-lavender-standard+default")
 hl.env("PRESSURE_VESSEL_IMPORT_OPENXR_1_RUNTIMES", "1")
+hl.env(
+  "XDG_DATA_DIRS",
+  "/home/stick/.local/share/flatpak/exports/share:/var/lib/flatpak/exports/share:/usr/local/share:/usr/share"
+)
+-- audio quieter script -20dB
+require("modules/scripts/AudioQuite")
 
 return settings

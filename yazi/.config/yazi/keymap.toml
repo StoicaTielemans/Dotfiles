@@ -122,7 +122,7 @@ desc = "Go to Trash"
 # ─────────────────────────────────────────────────────────────
 
 [[mgr.prepend_keymap]]
-on   = ["m"]
+on   = ["b", "m"]
 run  = "plugin bookmarks save"
 desc = "Save current position as a bookmark"
 
@@ -192,6 +192,11 @@ desc = "Restore from Trash"
 # ─────────────────────────────────────────────────────────────
 # Clipboard / drag & drop
 # ─────────────────────────────────────────────────────────────
+
+[[mgr.prepend_keymap]]
+on   = "<C-o>"
+run  = "open --interactive"
+desc = "Open with… (pick an app)"
 
 [[mgr.prepend_keymap]]
 on   = "Y"

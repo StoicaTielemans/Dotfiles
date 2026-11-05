@@ -42,6 +42,7 @@ local no_opacity_apps = {
   "[Ff]irefox",
   "[Cc]hromium",
   "VSCodium",
+  "Spotify",
   "[Ss]creeps",
   "[Vv]esktop",
   "[Kk]rita",
