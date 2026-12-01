@@ -60,7 +60,7 @@ y = 1
 # Window
 # =====================
 [window]
-decorations = "Buttonless"
+decorations = "Full"
 blur = true
 opacity = 0.85
 dynamic_title = true
