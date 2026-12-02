@@ -1,0 +1,79 @@
+{
+  "title": "Alacritty launcher + quit",
+  "rules": [
+    {
+      "description": "option+t opens a new Alacritty window",
+      "manipulators": [
+        {
+          "type": "basic",
+          "from": {
+            "key_code": "t",
+            "modifiers": {
+              "mandatory": [
+                "option"
+              ]
+            }
+          },
+          "to": [
+            {
+              "shell_command": "/Applications/Alacritty.app/Contents/MacOS/alacritty &> /dev/null &"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "description": "option+q quits the frontmost app fully (cmd+q), in every app including Alacritty",
+      "manipulators": [
+        {
+          "type": "basic",
+          "from": {
+            "key_code": "q",
+            "modifiers": {
+              "mandatory": [
+                "option"
+              ]
+            }
+          },
+          "to": [
+            {
+              "key_code": "q",
+              "modifiers": [
+                "command"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "description": "Alacritty: cmd+t opens a separate new Alacritty terminal instead of a tab",
+      "manipulators": [
+        {
+          "type": "basic",
+          "from": {
+            "key_code": "t",
+            "modifiers": {
+              "mandatory": [
+                "command"
+              ]
+            }
+          },
+          "to": [
+            {
+              "shell_command": "/Applications/Alacritty.app/Contents/MacOS/alacritty &> /dev/null &"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "frontmost_application_if",
+              "bundle_identifiers": [
+                "^org\\.alacritty$"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

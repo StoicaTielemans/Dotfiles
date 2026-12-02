@@ -171,3 +171,9 @@ shell = { program = "/bin/zsh", args = [
 key = "Return"
 mods = "Shift"
 chars = "\u001B\r"
+
+# Option+T opens a new Alacritty window
+[[keyboard.bindings]]
+key = "T"
+mods = "Alt"
+action = "CreateNewWindow"

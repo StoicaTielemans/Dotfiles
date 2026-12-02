@@ -1,0 +1,47 @@
+# mod1 = option          (focus space, layout, float)
+# mod2 = option + shift  (throw the focused window to a space)
+
+mod1:
+  - option
+mod2:
+  - option
+  - shift
+
+# Only two layouts, so cycle-layout toggles tiled <-> fullscreen.
+# First layout = what every space starts in.
+layouts:
+  - tall
+  - fullscreen
+
+# No layout popup (logo + layout name) when switching spaces
+enables-layout-hud-on-space-change: false
+
+window-margins: true
+window-margin-size: 8
+smart-window-margins: true
+
+# Only the commands I changed are listed, everything else keeps its Amethyst default
+# (now on option instead of option+shift).
+commands:
+  # option+b : toggle tiled (tall) <-> fullscreen. A toggle because there are only two layouts.
+  cycle-layout:
+    mod: mod1
+    key: b
+  # option+v : float / unfloat the focused window
+  toggle-float:
+    mod: mod1
+    key: v
+
+  # option+shift+1..4 : send the focused window to space 1..4
+  throw-space-1:
+    mod: mod2
+    key: "1"
+  throw-space-2:
+    mod: mod2
+    key: "2"
+  throw-space-3:
+    mod: mod2
+    key: "3"
+  throw-space-4:
+    mod: mod2
+    key: "4"
