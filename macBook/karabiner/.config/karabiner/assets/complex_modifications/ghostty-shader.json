@@ -1,0 +1,22 @@
+{
+  "title": "Ghostty: switch background shader",
+  "rules": [
+    {
+      "description": "Ghostty: next shader (Option+Shift+S), previous (Option+Shift+A)",
+      "manipulators": [
+        {
+          "type": "basic",
+          "from": { "key_code": "s", "modifiers": { "mandatory": ["option", "shift"] } },
+          "to": [ { "shell_command": "$HOME/.config/ghostty/switch-shader.sh next" } ],
+          "conditions": [ { "type": "frontmost_application_if", "bundle_identifiers": ["^com\\.mitchellh\\.ghostty$"] } ]
+        },
+        {
+          "type": "basic",
+          "from": { "key_code": "a", "modifiers": { "mandatory": ["option", "shift"] } },
+          "to": [ { "shell_command": "$HOME/.config/ghostty/switch-shader.sh prev" } ],
+          "conditions": [ { "type": "frontmost_application_if", "bundle_identifiers": ["^com\\.mitchellh\\.ghostty$"] } ]
+        }
+      ]
+    }
+  ]
+}

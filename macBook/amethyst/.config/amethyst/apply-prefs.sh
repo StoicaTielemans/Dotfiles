@@ -5,10 +5,12 @@ set -euo pipefail
 
 DOMAIN="com.amethyst.Amethyst"
 OPTION=2048
+CONTROL=4096
 SHIFT=512
 
 # macOS virtual key codes
 KEY_B=11
+KEY_R=15
 KEY_J=38
 KEY_K=40
 KEY_V=9
@@ -29,8 +31,13 @@ sleep 1
 # Only two layouts (tall = master-stack), so cycle-layout toggles tiled <-> fullscreen
 defaults write "$DOMAIN" layouts -array tall fullscreen
 defaults write "$DOMAIN" enables-layout-hud-on-space-change -bool false
+defaults write "$DOMAIN" window-margins -bool false   # no gaps between windows
+defaults write "$DOMAIN" window-margin-size -int 0
+defaults write "$DOMAIN" smart-window-margins -bool false
 
 set_shortcut cycle-layout "$OPTION" "$KEY_B"         # option+b : tiled <-> fullscreen
+set_shortcut focus-screen-3 $((OPTION + CONTROL)) "$KEY_R"  # option+ctrl+r : freed option+r for re-tile
+set_shortcut reevaluate-windows "$OPTION" "$KEY_R"       # option+r : force re-tile the current space
 set_shortcut toggle-float "$OPTION" "$KEY_V"         # option+v : float / unfloat
 set_shortcut throw-space-1 $((OPTION + SHIFT)) "$KEY_1"  # option+shift+1..4 : send window to space
 set_shortcut throw-space-2 $((OPTION + SHIFT)) "$KEY_2"

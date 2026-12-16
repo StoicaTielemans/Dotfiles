@@ -1,0 +1,1 @@
+all/zsh/.zshrc
