@@ -48,6 +48,7 @@ local no_opacity_apps = {
   "[Kk]rita",
   "[Mm]angayomi",
   "[Dd]iscord",
+  "multiviewer",
   "[Zz]en",
   "[Ff]loorp.*",
   "[Mm]ultiViewer",

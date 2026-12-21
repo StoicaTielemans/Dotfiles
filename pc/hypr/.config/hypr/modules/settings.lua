@@ -5,7 +5,7 @@ local settings = {
   browser = "helium-browser",
   chat = "discord",
   logout = "pkill -SIGUSR1 -x customBar",
-  bar = "~/Code/github.com/StoicaTielemans/StickBar/build/stickBar",
+  bar = "~/Code/github.com/StoicaTielemans/StickBar/target/release/stickBar",
   -- logout = "wlogout",
 }
 -- chat = "flatpak run com.discordapp.Discord",
