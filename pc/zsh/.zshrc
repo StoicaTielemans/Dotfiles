@@ -1,4 +1,10 @@
 # =====================
+# Beaver Habits summary (before instant prompt so output isn't swallowed)
+# =====================
+[[ -o interactive && -x ~/Code/github.com/StoicaTielemans/HomeServer/beaverHabits/habits.sh ]] && \
+  ~/Code/github.com/StoicaTielemans/HomeServer/beaverHabits/habits.sh
+
+# =====================
 # Powerlevel10k configuration
 # =====================
 # Suppress instant prompt console output warnings
@@ -194,3 +200,11 @@ autoload -Uz edit-command-line
 zle -N edit-command-line
 bindkey '\e\e' edit-command-line
 echo -ne '\e[5 q'
+
+alias dt990='uv run --project ~/Code/github.com/StoicaTielemans/DacController ~/Code/github.com/StoicaTielemans/DacController/blackpearl-eq.py profile dt990'
+alias zero2='uv run --project ~/Code/github.com/StoicaTielemans/DacController ~/Code/github.com/StoicaTielemans/DacController/blackpearl-eq.py profile zero2'
+
+# Android SDK/NDK (MobileControllerApp)
+export ANDROID_HOME="$HOME/Android/Sdk"
+export ANDROID_NDK_HOME="$ANDROID_HOME/ndk/30.0.16248370"
+export PATH="$PATH:$ANDROID_HOME/platform-tools:$ANDROID_HOME/cmdline-tools/latest/bin"
