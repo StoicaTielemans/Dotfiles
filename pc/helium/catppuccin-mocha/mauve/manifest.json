@@ -10,24 +10,33 @@
   },
   "theme": {
     "colors": {
-      "frame": [17, 17, 27],
-      "frame_inactive": [17, 17, 27],
+      "frame": [30, 30, 46],
+      "frame_inactive": [30, 30, 46],
       "frame_incognito": [69, 71, 90],
-      "frame_incognito_inactive": [69, 71, 90],
-      "bookmark_text": [205, 214, 244],
-      "tab_background_text": [186, 194, 222],
-      "tab_background_text_inactive": [166, 173, 200],
-      "tab_background_text_incognito": [186, 194, 222],
-      "tab_background_text_incognito_inactive": [166, 173, 200],
+      "frame_incognito_inactive": [49, 50, 68],
+      "background_tab": [30, 30, 46],
+      "background_tab_inactive": [30, 30, 46],
+      "background_tab_incognito": [69, 71, 90],
+      "background_tab_incognito_inactive": [49, 50, 68],
       "tab_text": [205, 214, 244],
+      "tab_background_text": [186, 194, 222],
+      "tab_background_text_inactive": [127, 132, 156],
+      "tab_background_text_incognito": [186, 194, 222],
+      "tab_background_text_incognito_inactive": [127, 132, 156],
       "toolbar": [30, 30, 46],
+      "toolbar_text": [205, 214, 244],
       "toolbar_button_icon": [203, 166, 247],
+      "bookmark_text": [186, 194, 222],
+      "omnibox_background": [30, 30, 46],
       "omnibox_text": [205, 214, 244],
-      "omnibox_background": [17, 17, 27],
+      "button_background": [0, 0, 0, 0],
       "ntp_background": [30, 30, 46],
-      "ntp_link": [205, 214, 244],
+      "ntp_header": [30, 30, 46],
       "ntp_text": [205, 214, 244],
-      "button_background": [17, 17, 27]
+      "ntp_link": [203, 166, 247]
+    },
+    "properties": {
+      "ntp_background_alignment": "center"
     }
   }
 }
