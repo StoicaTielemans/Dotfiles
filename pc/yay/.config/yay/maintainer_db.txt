@@ -15,6 +15,7 @@ floorp-bin=Bronya <kotone[dot]olin1010[at]gmail[dot]com>
 freecad-appimage=Sven Karsten Greiner <sven@sammyshp.de>
 helium-browser-bin=Sam Sinclair <sam at playleft dot com>
 heroic-games-launcher-bin=flaviofearn <heroicgameslauncher@protonmail.com>
+hid-tmff2-dkms-git=Lukas "DerGeneralFluff" Lichten <lichtenrider@hotmail.de>
 hyprfm-git=Your Name <your@email.com>
 jetbrains-toolbox=Frederik Schwan <freswa at archlinux dot org>
 ladybird-bin=Ali Mohammad Pur <totally@fakegmail.ch>
