@@ -36,17 +36,19 @@ palette = 15=#a6adc8
 # Animated background
 # =====================
 # Shader replaces the background; keep opacity at 1 so it renders cleanly.
-custom-shader = ~/.cache/ghostty-shader/active.glsl
+# custom-shader = ~/.cache/ghostty-shader/active.glsl   # disabled for now: uncomment to bring the shaders back
 # Switch shaders with: ~/.config/ghostty/switch-shader.sh [next|prev|list|name]
 # true = animate only while focused, "always" = animate even when unfocused
-custom-shader-animation = true
-background-opacity = 1
+custom-shader-animation = false
+background-opacity = 0.5
+background-blur-radius = 20
 
 # =====================
 # Window
 # =====================
-window-padding-x = 8
-window-padding-y = 4
+window-padding-balance = false
+window-padding-x = 0
+window-padding-y = 0
 window-padding-color = background
 window-save-state = always
 confirm-close-surface = false
@@ -65,3 +67,5 @@ shell-integration = zsh
 keybind = all:unconsumed:alt+r=reload_config
 # Rotate shader (handled by the ghostty-next-shader zle widget in ~/.zshrc; works at a zsh prompt)
 keybind = alt+s=csi:9001~
+
+# Cmd+T opens a new tab (Ghostty default)

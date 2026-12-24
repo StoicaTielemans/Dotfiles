@@ -16,6 +16,9 @@
 #define PI 3.14159265359
 #define IS_ROTATE false
 
+// Number of swirl iterations (the main GPU cost). 5 = original look; 4 is ~20% cheaper and barely different at this dim level.
+#define ITERATIONS 5
+
 // How much of the swirl shows over the base color (0 = none, 1 = full strength)
 #define DIM 0.30
 const vec3 BASE = vec3(0.118, 0.118, 0.180); // base #1e1e2e
@@ -38,13 +41,13 @@ vec4 effect(vec2 screenSize, vec2 screen_coords) {
     speed = iTime*(SPIN_SPEED);
     vec2 uv2 = vec2(uv.x+uv.y);
     
-    for(int i=0; i < 5; i++) {
+    for(int i=0; i < ITERATIONS; i++) {
         uv2 += sin(max(uv.x, uv.y)) + uv;
         uv  += 0.5*vec2(cos(5.1123314 + 0.353*uv2.y + speed*0.131121),sin(uv2.x - 0.113*speed));
         uv  -= 1.0*cos(uv.x + uv.y) - 1.0*sin(uv.x*0.711 - uv.y);
     }
     
-    float contrast_mod = (0.25*CONTRAST + 0.5*SPIN_AMOUNT + 1.2);
+    const float contrast_mod = (0.25*CONTRAST + 0.5*SPIN_AMOUNT + 1.2);
     float paint_res = min(2., max(0.,length(uv)*(0.035)*contrast_mod));
     float c1p = max(0.,1. - contrast_mod*abs(1.-paint_res));
     float c2p = max(0.,1. - contrast_mod*abs(paint_res));
@@ -56,11 +59,15 @@ vec4 effect(vec2 screenSize, vec2 screen_coords) {
 void mainImage(out vec4 fragColor, in vec2 fragCoord) {
     vec2 uv = fragCoord/iResolution.xy;
 
-    vec3 fx = clamp(effect(iResolution.xy, uv * iResolution.xy).rgb, 0.0, 1.0);
-    vec3 bg = mix(BASE, fx, DIM);
-
-    // Keep terminal text/UI on top: replace only pixels close to the base color
+    // Sample the terminal first: fully opaque text/UI pixels skip the expensive swirl entirely.
     vec4 term = texture(iChannel0, uv);
     float isText = smoothstep(0.02, 0.12, distance(term.rgb, BASE));
+    if (isText >= 1.0) {
+        fragColor = vec4(term.rgb, 1.0);
+        return;
+    }
+
+    vec3 fx = clamp(effect(iResolution.xy, uv * iResolution.xy).rgb, 0.0, 1.0);
+    vec3 bg = mix(BASE, fx, DIM);
     fragColor = vec4(mix(bg, term.rgb, isText), 1.0);
 }
