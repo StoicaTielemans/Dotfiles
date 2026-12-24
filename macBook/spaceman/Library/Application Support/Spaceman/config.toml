@@ -108,7 +108,6 @@ defaults = true
 # Your Amethyst keys
 "alt+b" = "fullscreen"   # tiled <-> fullscreen
 "alt+v" = "float"        # float / unfloat
-"alt+r" = "retile"       # force re-tile
 "alt+escape" = "balance"
 
 # Second display gets only workspace 10; workspaces 1-9 stay on the main display

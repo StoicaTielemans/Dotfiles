@@ -1,0 +1,14 @@
+ardonplay.vscode-jetbrains-icon-theme
+atlassian.atlascode
+catppuccin.catppuccin-vsc
+catppuccin.catppuccin-vsc-icons
+dotjoshjohnson.xml
+fogio.jetbrains-color-theme
+mechatroner.rainbow-csv
+prateekmahendrakar.prettyxml
+redhat.java
+redhat.vscode-xml
+redhat.vscode-yaml
+shd101wyy.markdown-preview-enhanced
+vscodevim.vim
+yzhang.markdown-all-in-one

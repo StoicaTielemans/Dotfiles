@@ -1,0 +1,32 @@
+{
+    "redhat.telemetry.enabled": true,
+    "atlascode.bitbucket.explorer.nestFilesEnabled": false,
+    "atlascode.rovodev.showEntitlementNotifications": false,
+    "vim.useSystemClipboard": true,
+
+    // ---- IntelliJ look (New UI, Dark, JetBrains Mono 13) ----
+    // Previous theme: "Catppuccin Mocha" with icon theme "catppuccin-mocha"
+    "workbench.colorTheme": "dark-jetbrains-color-theme",
+    "workbench.iconTheme": "vscode-jetbrains-icon-theme-2023-dark",
+    "window.density.layout": "compact",
+    "window.commandCenter": true,
+    "workbench.startupEditor": "none",
+    "workbench.list.openMode": "doubleClick",
+    "workbench.editor.enablePreview": false,
+    "explorer.compactFolders": true,
+
+    "editor.fontFamily": "'JetBrainsMono Nerd Font Mono', 'JetBrains Mono', Menlo, monospace",
+    "editor.fontSize": 13,
+    "editor.fontLigatures": true,
+    "terminal.integrated.fontFamily": "'JetBrainsMono Nerd Font Mono', 'JetBrains Mono', Menlo, monospace",
+    "terminal.integrated.fontSize": 13,
+
+    "editor.minimap.enabled": false,
+    "breadcrumbs.enabled": true,
+    "editor.stickyScroll.enabled": true,
+    "editor.renderLineHighlight": "all",
+    "editor.bracketPairColorization.enabled": false,
+    "editor.guides.bracketPairs": false,
+    "editor.rulers": [120],
+    "editor.cursorSurroundingLines": 5
+}

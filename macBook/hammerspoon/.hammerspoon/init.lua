@@ -33,6 +33,11 @@ bindGuarded({"alt"}, "t", function()
   end
 end)
 
+-- Option+R: open Spotlight (launcher, like rofi). Sends the system Cmd+Space shortcut.
+bindGuarded({"alt"}, "r", function()
+  hs.timer.doAfter(0.05, function() hs.eventtap.keyStroke({"cmd"}, "space", 0) end)
+end)
+
 -- Option+Q: quit the frontmost app (like Cmd+Q). In Ghostty it closes only the current window (Cmd+W),
 -- because quitting Ghostty would close every terminal window at once.
 local lastQuit = 0
