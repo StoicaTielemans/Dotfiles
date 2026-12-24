@@ -3,6 +3,15 @@
 
 
 # =====================
+# fastfetch on every new Ghostty terminal (macOS config: ~/.config/fastfetch/config.jsonc)
+# Must run BEFORE the Powerlevel10k instant prompt, which forbids console output after it starts.
+# Only for interactive shells attached to a terminal, so scripts and tools are not affected.
+# =====================
+if [[ "$TERM_PROGRAM" == "ghostty" && -o interactive && -t 1 ]] && command -v fastfetch >/dev/null 2>&1; then
+  fastfetch
+fi
+
+# =====================
 # Powerlevel10k configuration
 # =====================
 # Suppress instant prompt console output warnings
