@@ -131,3 +131,4 @@ monitor = "main"
 [labs]
 swipe_scrub = true
 focus_follows_mouse = true
+focus_border = true

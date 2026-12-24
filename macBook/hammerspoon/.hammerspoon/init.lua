@@ -104,4 +104,46 @@ end):start()
 local front = hs.application.frontmostApplication()
 updateGuardedHotkeys(front and front:bundleID())
 
+-- Option+Shift+B: switch every display to the next wallpaper in ~/Documents/Backgrounds (sorted by name, wraps around).
+-- Works in every app (not guarded, so IntelliJ too).
+local BG_DIR = home .. "/Documents/Backgrounds"
+local BG_EXT = { png = true, jpg = true, jpeg = true, heic = true, webp = true }
+
+local function listBackgrounds()
+  local files = {}
+  local ok, iter, dir = pcall(hs.fs.dir, BG_DIR)
+  if not ok or not iter then return files end
+  for name in iter, dir do
+    local ext = name:match("%.([^.]+)$")
+    if ext and BG_EXT[ext:lower()] and name:sub(1, 1) ~= "." then table.insert(files, name) end
+  end
+  table.sort(files)
+  return files
+end
+
+-- macOS does not report the current wallpaper file (it returns the folder), so the position is remembered in hs.settings.
+local function currentBackgroundName(files)
+  for _, scr in ipairs(hs.screen.allScreens()) do
+    local cur = scr:desktopImageURL()
+    local name = cur and tostring(cur):match("([^/]+)$")
+    name = name and name:gsub("%%(%x%x)", function(h) return string.char(tonumber(h, 16)) end)
+    for _, f in ipairs(files) do if f == name then return f end end
+  end
+  return hs.settings.get("backgroundName")
+end
+
+function nextBackground()
+  local files = listBackgrounds()
+  if #files == 0 then hs.alert.show("No images in " .. BG_DIR, 2); return end
+  local cur, idx = currentBackgroundName(files), 0
+  for i, f in ipairs(files) do if f == cur then idx = i; break end end
+  local nextName = files[(idx % #files) + 1]
+  local url = "file://" .. (BG_DIR .. "/" .. nextName):gsub(" ", "%%20")
+  for _, scr in ipairs(hs.screen.allScreens()) do scr:desktopImageURL(url) end
+  hs.settings.set("backgroundName", nextName)
+  hs.alert.show("Background: " .. nextName, 1)
+end
+
+hs.hotkey.bind({"alt", "shift"}, "b", nextBackground)
+
 hs.alert.show("Hammerspoon loaded" .. (hs.accessibilityState() and "" or " - NO ACCESSIBILITY PERMISSION"), 2)

@@ -40,7 +40,7 @@ palette = 15=#a6adc8
 # Switch shaders with: ~/.config/ghostty/switch-shader.sh [next|prev|list|name]
 # true = animate only while focused, "always" = animate even when unfocused
 custom-shader-animation = false
-background-opacity = 0.8
+background-opacity = 0.5
 background-blur-radius = 20
 
 # =====================

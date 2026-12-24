@@ -10,21 +10,20 @@
   },
   "display": {
     "separator": "  ",
-    "key": { "width": 8 }
+    "key": { "width": 10 }
   },
   "modules": [
     "title",
     { "type": "os", "key": "OS", "format": "{2} {8}" },
     { "type": "host", "key": "Host" },
-    { "type": "kernel", "key": "Kernel" },
     { "type": "uptime", "key": "Uptime" },
     { "type": "packages", "key": "Pkgs" },
     { "type": "shell", "key": "Shell" },
-    { "type": "terminal", "key": "Terminal" },
     { "type": "cpu", "key": "CPU", "format": "{1} ({5})" },
     { "type": "gpu", "key": "GPU", "format": "{2} ({5})" },
     { "type": "memory", "key": "Memory" },
     { "type": "disk", "key": "Disk", "folders": "/", "format": "{1} / {2} ({3})" },
-    { "type": "battery", "key": "Battery" }
+    { "type": "battery", "key": "Battery" },
+    { "type": "bluetooth", "key": "Bluetooth" }
   ]
 }
