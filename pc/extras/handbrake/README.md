@@ -34,6 +34,27 @@ boot entries without `root=`. It also holds this machine's root UUID.
 Undo: remove the quirk from `/etc/default/limine` and run `sudo limine-update`
 (or restore `/etc/default/limine.bak`).
 
+## Rally Box (one virtual controller)
+
+With the quirk alone, Assetto Corsa Rally (Proton) mixed the handbrake up with
+the T300RS accelerator: the lever is the 6th of the handbrake's 6 axes, next
+to 5 dead ones. `rally_box.py` grabs the handbrake and the xin-mo shifter and
+re-exposes them as one device, **"Rally Box"**, with exactly one axis
+(`ABS_X` = handbrake, 0-1023) and the shifter's 12 buttons. The handbrake's
+own full-pull button is dropped. It survives unplugging either device.
+
+The T300RS is left out on purpose: merging it would cut off its force feedback.
+
+```sh
+systemctl --user enable --now ~/Dotfiles/pc/extras/handbrake/rally-box.service
+systemctl --user status rally-box      # logs: journalctl --user -u rally-box
+systemctl --user disable --now rally-box   # back to the raw devices
+```
+
+In the game, bind handbrake and gears on "Rally Box". If it still crosses
+with the wheel, change `OUT_AXIS` in `rally_box.py` to `ABS_RX` or
+`ABS_THROTTLE` and restart the service.
+
 ## Checking it
 
 ```sh

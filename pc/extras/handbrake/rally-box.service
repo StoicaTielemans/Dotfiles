@@ -1,0 +1,11 @@
+[Unit]
+Description=Rally Box: merge USB handbrake + shifter into one virtual controller
+Documentation=file://%h/Dotfiles/pc/extras/handbrake/README.md
+
+[Service]
+ExecStart=/usr/bin/python3 %h/Dotfiles/pc/extras/handbrake/rally_box.py
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=default.target
