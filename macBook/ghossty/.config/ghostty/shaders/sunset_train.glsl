@@ -9,7 +9,7 @@
 #define FG_LOWER 0.1       // lowers the front clouds (higher = lower on screen)
 #define SMOKE_WOBBLE 0.6   // how much the smoke body sways up/down (0 = straight)
 #define TRAIN_SPEED 0.04   // bridge scrolling past + smoke (the train's apparent speed)
-#define DIM 0.72
+#define DIM 0.89
 #define OCTAVES 8
 #define FG_SAMPLES 1   // foreground motion-blur samples: 1 = no blur
 #define BASE vec3(0.118, 0.118, 0.180)                 // 1e1e2e

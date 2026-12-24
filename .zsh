@@ -1,1 +1,0 @@
-all/zsh/.zsh

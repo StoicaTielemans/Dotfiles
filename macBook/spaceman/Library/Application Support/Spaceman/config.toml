@@ -1,0 +1,123 @@
+# Spaceman configuration.
+version = 1
+
+[[rules]]
+bundle_id = "com.microsoft.teams2"
+action = "route"
+workspace = 1
+
+[[rules]]
+bundle_id = "com.tinyspeck.slackmacgap"
+action = "route"
+workspace = 1
+
+[[rules]]
+bundle_id = "com.spotify.client"
+action = "route"
+workspace = 9
+
+[[rules]]
+bundle_id = "com.brave.Browser"
+action = "route"
+workspace = 2
+
+[[rules]]
+bundle_id = "com.electron.dockerdesktop"
+action = "route"
+workspace = 3
+
+[[rules]]
+bundle_id = "md.obsidian"
+action = "route"
+workspace = 5
+
+[[rules]]
+bundle_id = "com.figma.Desktop"
+action = "route"
+workspace = 6
+
+[[rules]]
+bundle_id = "com.apple.finder"
+action = "float"
+
+[[rules]]
+bundle_id = "com.jetbrains.intellij"
+action = "route"
+workspace = 10
+
+[[rules]]
+bundle_id = "com.google.Chrome"
+action = "route"
+workspace = 3
+
+[[rules]]
+bundle_id = "com.apple.systempreferences"
+action = "float"
+
+[settings]
+mouse_follows_focus = "window"
+hud_style = "layouts"
+hud = false
+
+[shortcuts]
+defaults = true
+
+[shortcuts.bindings]
+# Go to workspace 1–10
+"alt+1" = "switch 1"
+"alt+2" = "switch 2"
+"alt+3" = "switch 3"
+"alt+4" = "switch 4"
+"alt+5" = "switch 5"
+"alt+6" = "switch 6"
+"alt+7" = "switch 7"
+"alt+8" = "switch 8"
+"alt+9" = "switch 9"
+"alt+0" = "switch 10"
+
+# Send window to workspace 1–10
+"alt+shift+1" = "move 1 --follow"
+"alt+shift+2" = "move 2 --follow"
+"alt+shift+3" = "move 3 --follow"
+"alt+shift+4" = "move 4 --follow"
+"alt+shift+5" = "move 5 --follow"
+"alt+shift+6" = "move 6 --follow"
+"alt+shift+7" = "move 7 --follow"
+"alt+shift+8" = "move 8 --follow"
+"alt+shift+9" = "move 9 --follow"
+"alt+shift+0" = "move 10 --follow"
+
+# Focus left / down / up / right
+"alt+h" = "focus left"
+"alt+j" = "focus down"
+"alt+k" = "focus up"
+"alt+l" = "focus right"
+
+# Move window left / down / up / right
+"alt+shift+h" = "move-direction left"
+"alt+shift+j" = "move-direction down"
+"alt+shift+k" = "move-direction up"
+"alt+shift+l" = "move-direction right"
+
+# Your Amethyst keys
+"alt+b" = "fullscreen"   # tiled <-> fullscreen
+"alt+v" = "float"        # float / unfloat
+"alt+r" = "retile"       # force re-tile
+
+# Second display gets only workspace 10; workspaces 1-9 stay on the main display
+
+[[workspaces]]
+workspace = 6
+monitor = "main"
+
+[[workspaces]]
+workspace = 7
+monitor = "main"
+
+[[workspaces]]
+workspace = 8
+monitor = "main"
+
+[[workspaces]]
+workspace = 9
+monitor = "main"

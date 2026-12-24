@@ -241,3 +241,4 @@ if [[ "$TERM_PROGRAM" == "ghostty" && -z "$GHOSTTY_PALETTE_SHUFFLED" ]]; then
   export GHOSTTY_PALETTE_SHUFFLED=1
   ( ~/.config/ghostty/switch-shader.sh shuffle >/dev/null 2>&1 & )
 fi
+export PATH="$HOME/.local/bin:$PATH"
