@@ -1,2 +1,3 @@
 tmux/.config/tmux/plugins/
 hypr/.config/hypr/hyprland.conf
+.DS_Store
