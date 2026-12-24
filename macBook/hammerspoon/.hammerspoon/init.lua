@@ -33,11 +33,6 @@ bindGuarded({"alt"}, "t", function()
   end
 end)
 
--- Option+Shift+S: rotate the Ghostty background shader
-bindGuarded({"alt", "shift"}, "s", function()
-  hs.task.new(home .. "/.config/ghostty/switch-shader.sh", nil, {"next"}):start()
-end)
-
 -- Option+Q: quit the frontmost app (like Cmd+Q). In Ghostty it closes only the current window (Cmd+W),
 -- because quitting Ghostty would close every terminal window at once.
 local lastQuit = 0

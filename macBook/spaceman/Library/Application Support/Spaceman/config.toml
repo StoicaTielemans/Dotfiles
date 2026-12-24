@@ -54,10 +54,16 @@ workspace = 3
 bundle_id = "com.apple.systempreferences"
 action = "float"
 
+[[rules]]
+bundle_id = "com.mitchellh.ghostty"
+action = "route"
+workspace = 4
+
 [settings]
 mouse_follows_focus = "window"
 hud_style = "layouts"
 hud = false
+trackpad_swipe_threshold = 6
 
 [shortcuts]
 defaults = true
@@ -103,6 +109,7 @@ defaults = true
 "alt+b" = "fullscreen"   # tiled <-> fullscreen
 "alt+v" = "float"        # float / unfloat
 "alt+r" = "retile"       # force re-tile
+"alt+escape" = "balance"
 
 # Second display gets only workspace 10; workspaces 1-9 stay on the main display
 
@@ -121,3 +128,7 @@ monitor = "main"
 [[workspaces]]
 workspace = 9
 monitor = "main"
+
+[labs]
+swipe_scrub = true
+focus_follows_mouse = true
