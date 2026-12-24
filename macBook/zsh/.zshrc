@@ -227,6 +227,30 @@ alias gint-dev-tunnel='ssh -i ~/.ssh/mykey.pem -N -L 5434:gint-backend-dev.cxmiy
 # Short summary of changed files and lines in the working tree
 alias git-changes='git diff HEAD --shortstat'
 
+# Undo the last N commits but keep their changes staged (default 1): git-soft-reset 3
+git-soft-reset() {
+  local n="${1:-1}"
+  if [[ ! "$n" =~ ^[1-9][0-9]*$ ]]; then
+    echo "usage: git-soft-reset [number of commits, default 1]" >&2
+    return 1
+  fi
+  git reset --soft "HEAD~$n"
+}
+
+# Undo every consecutive git-soft-reset / git reset: put the branch back to where it was before
+# the resets (all commits committed again). Walks the HEAD reflog, so repeated resets are undone at once.
+git-undo-soft-reset() {
+  local i=0 msg
+  while msg=$(git reflog show HEAD -n 1 --skip="$i" --format=%gs 2>/dev/null) && [[ "$msg" == "reset: moving to"* ]]; do
+    ((i++))
+  done
+  if (( i == 0 )); then
+    echo "git-undo-soft-reset: no recent reset to undo" >&2
+    return 1
+  fi
+  git reset --soft "HEAD@{$i}"
+}
+
 # Ghostty: rotate animated background shader (Ghostty keybind alt+s sends CSI 9001~)
 ghostty-next-shader() {
   ~/.config/ghostty/switch-shader.sh next >/dev/null 2>&1
